@@ -1,7 +1,7 @@
 "use client";
+import { ThemeProvider } from "@/packages/dashboard-ui";
 import { AppHeader } from "../components/header";
 import AppSidebar from "../components/sidebar/Sidebar";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
@@ -11,12 +11,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     // setMobileOpen((previous) => !previous);
   };
   return (
-    <NextThemesProvider
-          attribute="data-theme"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
+        <ThemeProvider >
     <div className="flex min-h-screen">
       <AppSidebar />
       <div className="flex min-w-0 flex-1 flex-col">
@@ -26,7 +21,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
         </main>
       </div>
     </div>
-    </NextThemesProvider>
+    </ThemeProvider>
   );
 };
 

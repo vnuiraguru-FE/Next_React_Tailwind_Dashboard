@@ -136,11 +136,11 @@
    DARK THEME
 ========================================= */
 
-.dark {
+[data-theme="dark"] {
   color-scheme: dark;
 
   /* Brand */
-  --primary: #a78bfa;
+  --primary: #a78bfa; 
   --primary-hover: #c4b5fd;
   --primary-foreground: #1e103b;
 
@@ -197,10 +197,6 @@
 /* =========================================
    GLOBAL STYLES
 ========================================= */
-
-* {
-  border-color: var(--border);
-}
 
 body {
   background-color: var(--background);

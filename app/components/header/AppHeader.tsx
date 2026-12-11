@@ -1,10 +1,18 @@
 "use client";
 
-import { ThemeToggle } from "@/app/theme";
-import Button from "@/app/utility/button/button";
+import {
+  Header,
+  HeaderLeft,
+  HeaderRight,
+  HeaderTitle,
+  ThemeToggle,
+  Button
+} from "@vnuiraguru/dashboard-ui";
+import { useTheme } from "next-themes";
+import { Moon, Sun } from "lucide-react";
+
 import { Menu } from "lucide-react";
-
-
+import { useEffect, useState } from "react";
 interface AppHeaderProps {
   onMobileMenuClick: () => void;
 }
@@ -12,41 +20,57 @@ interface AppHeaderProps {
 export default function AppHeader({
   onMobileMenuClick,
 }: AppHeaderProps) {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Avoid hydration mismatch
+  if (!mounted) {
+    return (
+      <button
+        type="button"
+        aria-label="Toggle theme"
+        className="rounded-lg border border-dashboard-border
+          bg-dashboard-surface p-2 text-dashboard-text"
+      >
+        <Sun size={20} />
+      </button>
+    );
+  }
+
+  const isDark = theme === "dark";
+
   return (
-    <header
-      className="
-        sticky top-0 z-30
-        flex h-16
-        items-center
-        justify-between
-        border-b 
-        px-4
-      "
-    >
-      <div className="flex items-center gap-4">
+    <Header>
+      <HeaderLeft>
         <Button
           variant="link"
           size="sm"
           className="md:hidden"
-          onClick={
-            onMobileMenuClick
-          }
-          iconLeft={
-            <Menu size={22} />
-          }
+          onClick={onMobileMenuClick}
+          iconLeft={<Menu size={22} />}
         />
 
-        <h1
-          className="
-            text-lg font-semibold
-            text-gray-800
-          "
-        >
+        <HeaderTitle>
           Dashboard
-        </h1>
-      </div>
+        </HeaderTitle>
+      </HeaderLeft>
 
-      <ThemeToggle />
-    </header>
+      <HeaderRight>
+        <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label="Toggle theme"
+      className="rounded-lg border border-dashboard-border
+        bg-dashboard-surface p-2 text-dashboard-text
+        hover:opacity-80"
+    >
+      {isDark ? <Sun size={20} /> : <Moon size={20} />}
+    </button>
+      </HeaderRight>
+    </Header>
   );
 }

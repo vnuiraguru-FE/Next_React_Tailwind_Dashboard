@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./theme.css";
-// import "./globals.scss";
-import ThemeProvider from "./theme/ThemeProvider";
+import DashboardLayout from "./layouts/dashboard";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,9 +27,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        
+          <DashboardLayout>
+            {children}
+          </DashboardLayout>
       </body>
     </html>
   );

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  transpilePackages: ["@vnuiraguru/dashboard-ui"],
 };
 
 export default nextConfig;

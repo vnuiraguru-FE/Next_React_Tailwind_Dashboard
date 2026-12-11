@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AppHeader } from "../header";
-import { Sidebar } from "../sidebar";
+import { Sidebar } from "@/packages/dashboard-ui/src/components/Sidebar";
 
 
 interface AppLayoutProps {

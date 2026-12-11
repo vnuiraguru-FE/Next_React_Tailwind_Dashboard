@@ -1,0 +1,34 @@
+{
+  "name": "@vnuiraguru/dashboard-ui",
+  "version": "1.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup && npm run build:css",
+  "build:css": "npx @tailwindcss/cli -i ./src/styles.css -o ./dist/styles.css --minify"
+  },
+  "peerDependencies": {
+    "lucide-react": "^1.85.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsup": "^8.0.0",
+   "typescript": "^5"
+  }
+}

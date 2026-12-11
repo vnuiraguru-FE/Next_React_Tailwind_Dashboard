@@ -1,172 +1,147 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenuItemData, SidebarMenuTree, SidebarToggle } from "@vnuiraguru/dashboard-ui";
+import { useSidebar } from "@vnuiraguru/dashboard-ui";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
-import SidebarHeader from "./SidebarHeader";
-import SidebarContent from "./SidebarContent";
-import SidebarFooter from "./SidebarFooter";
-import { sidebarMenuItems } from "./sidebar.data";
+const menuItems: SidebarMenuItemData[] = [
+  {
+    id: "Dashboard",
+    label: "Dashboard",
+    href: "/",
 
-interface SidebarProps {
-  collapsed: boolean;
-  mobileOpen: boolean;
+  },
+  {
+    label: "Buttons",
+    id: "Buttons",
+    href: "/buttons",
+    // children: [
+    //   {
+    //     label: "All Users",
+    //     id: "All Users",
+    //     href: "/users",
 
-  onCollapsedChange: (
-    value: boolean
-  ) => void;
+    //   },
+    //   {
+    //     label: "Roles & Permissions",
+    //     id: "Roles & Permissions",
 
-  onMobileClose: () => void;
-}
+    //     children: [
+    //       {
+    //         label: "Roles",
+    //         id: "Roles",
+    //         href: "/users/roles",
+    //       },
+    //       {
+    //         label: "Permissions",
+    //         id: "Permissions",
+    //         href: "/users/permissions",
+    //       },
+    //       {
+    //         label: "Access Control",
+    //         id: "Access Control",
+    //         href: "/users/access-control",
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     label: "User Settings",
+    //     id: "User Settings",
+    //     href: "/users/settings",
 
-function getActiveParents(
-  items: typeof sidebarMenuItems,
-  pathname: string
-): string[] {
-  const result: string[] = [];
+    //   },
+    // ],
+  },
+  {
+    label: "Reports",
+    id: "Reports",
 
-  function traverse(
-    menuItems: typeof sidebarMenuItems
-  ) {
-    menuItems.forEach((item) => {
-      if (!item.children) return;
+    children: [
+      {
+        label: "Sales Reports",
+        id: "Sales Reports",
+        href: "/reports/sales",
+      },
+      {
+        label: "User Reports",
+        id: "User Reports",
+        href: "/reports/users",
+      },
+    ],
+  },
+  {
+    label: "Analytics",
+    id: "Analytics",
+    href: "/analytics",
 
-      const containsActive =
-        item.children.some(
-          (child) =>
-            pathname === child.href ||
-            pathname.startsWith(
-              `${child.href}/`
-            ) ||
-            (
-              child.children &&
-              getActiveParents(
-                child.children,
-                pathname
-              ).length > 0
-            )
-        );
+  },
+  {
+    label: "Settings",
+    id: "Settings",
 
-      if (containsActive) {
-        result.push(item.id);
-        traverse(item.children);
-      }
-    });
-  }
-
-  traverse(items);
-
-  return result;
-}
-
-export default function Sidebar({
-  collapsed,
-  mobileOpen,
-  onCollapsedChange,
-  onMobileClose,
-}: SidebarProps) {
+    children: [
+      {
+        label: "General",
+        id: "General",
+        href: "/settings/general",
+      },
+      {
+        label: "Appearance",
+        id: "Appearance",
+        href: "/settings/appearance",
+      },
+    ],
+  },
+];
+const AppSidebar = () => {
+  const { collapsed, toggleCollapsed, mobileOpen, closeMobile } = useSidebar();
   const pathname = usePathname();
-
-  const [openMenus, setOpenMenus] =
-    useState<string[]>([]);
-
-  // Automatically open active parents
-  useEffect(() => {
-    const activeParents =
-      getActiveParents(
-        sidebarMenuItems,
-        pathname
-      );
-
-    setOpenMenus((previous) => [
-      ...new Set([
-        ...previous,
-        ...activeParents,
-      ]),
-    ]);
-  }, [pathname]);
+  const [openMenus, setOpenMenus] = useState<string[]>([]);
 
   const toggleMenu = (id: string) => {
     setOpenMenus((previous) =>
       previous.includes(id)
-        ? previous.filter(
-            (menuId) =>
-              menuId !== id
-          )
+        ? previous.filter((item) => item !== id)
         : [...previous, id]
     );
   };
 
+  const handleNavigate = (href: string) => {
+    // Implement navigation logic here, e.g., using Next.js router
+  };
   return (
-    <>
-      {/* Mobile overlay */}
-      {mobileOpen && (
-        <div
-          className="
-            fixed inset-0 z-40
-            bg-black/50
-            md:hidden
-          "
-          onClick={onMobileClose}
-        />
-      )}
-
-      <aside
-        className={`
-          fixed inset-y-0 left-0 z-50
-          flex flex-col
-
-          border-r
-
-          transition-all duration-300
-
-          md:sticky
-          md:top-0
-          md:h-screen
-          md:translate-x-0
-
-          ${collapsed
-            ? "md:w-20"
-            : "md:w-64"
-          }
-
-          w-64
-
-          ${
-            mobileOpen
-              ? "translate-x-0"
-              : "-translate-x-full md:translate-x-0"
-          }
-        `}
-      >
-        <SidebarHeader
+    <Sidebar
+      collapsed={collapsed}
+      mobileOpen={mobileOpen}
+      onMobileClose={closeMobile}
+      className="border-gray-200"
+    >
+      <SidebarHeader className="border-b p-4">
+        {
+          !collapsed ? <div className="font-bold">My Dashboard</div>: null
+        }
+        
+        <SidebarToggle
           collapsed={collapsed}
-          onCollapsedChange={
-            onCollapsedChange
-          }
-          onMobileClose={
-            onMobileClose
-          }
+          onToggle={toggleCollapsed}
         />
-
-        <SidebarContent
-          items={sidebarMenuItems}
+      </SidebarHeader>
+      <SidebarContent className="p-3">
+        <SidebarMenuTree
+          items={menuItems}
           pathname={pathname}
           collapsed={collapsed}
           openMenus={openMenus}
           onToggle={toggleMenu}
-          onCollapsedChange={
-            onCollapsedChange
-          }
-          onMobileClose={
-            onMobileClose
-          }
+          onNavigate={handleNavigate}
         />
-
-        <SidebarFooter
-          collapsed={collapsed}
-        />
-      </aside>
-    </>
+      </SidebarContent>
+      <SidebarFooter className="border-t p-4">
+        <div>Logged in user</div>
+      </SidebarFooter>
+    </Sidebar>
   );
-}
+};
+
+export default AppSidebar;

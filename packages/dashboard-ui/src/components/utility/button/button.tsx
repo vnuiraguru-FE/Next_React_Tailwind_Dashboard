@@ -69,9 +69,11 @@ export default function Button({
 const variants = {
   primary: {
     solid:
-      "bg-blue-600 border border-blue-600 text-white hover:bg-transparent hover:text-blue-600 focus:ring-blue-500",
+      `bg-primary border border-primary text-white 
+      hover:bg-transparent hover:text-primary 
+      focus:ring-primary-500`,
     outline:
-      "bg-transparent border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white focus:ring-blue-500",
+      "bg-transparent border border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white focus:ring-primary-500",
   },
 
   secondary: {

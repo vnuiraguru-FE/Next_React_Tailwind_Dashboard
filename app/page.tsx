@@ -1,13 +1,7 @@
-import { AppLayout } from "./components/layout";
+export default function HomePage() {
 
-export default function Layout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
   return (
-    <AppLayout>
-      {children}
-    </AppLayout>
+  <div>Home page</div>
+     
   );
 }

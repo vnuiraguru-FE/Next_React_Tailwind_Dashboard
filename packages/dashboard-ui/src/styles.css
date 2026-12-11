@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+.dashboard-ui {
+  --dashboard-primary: #4f46e5;
+  --dashboard-background: #f8fafc;
+  --dashboard-surface: #ffffff;
+  --dashboard-text: #0f172a;
+  --dashboard-border: #e2e8f0;
+
+  color: var(--dashboard-text);
+  background: var(--dashboard-background);
+}
+
+.dashboard-ui.dark {
+  --dashboard-primary: #818cf8;
+  --dashboard-background: #0f172a;
+  --dashboard-surface: #1e293b;
+  --dashboard-text: #f8fafc;
+  --dashboard-border: #334155;
+}
+
+.dashboard-ui * {
+  box-sizing: border-box;
+}

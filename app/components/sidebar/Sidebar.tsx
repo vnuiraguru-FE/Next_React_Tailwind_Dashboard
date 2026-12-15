@@ -2,6 +2,7 @@
 
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenuItemData, SidebarMenuTree, SidebarToggle } from "@vnuiraguru/dashboard-ui";
 import { useSidebar } from "@vnuiraguru/dashboard-ui";
+import { LayoutGrid } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -10,52 +11,67 @@ const menuItems: SidebarMenuItemData[] = [
     id: "Dashboard",
     label: "Dashboard",
     href: "/",
+    icon: <LayoutGrid />    
 
   },
-  {
+  // {
+  //   label: "Buttons",
+  //   id: "Buttons",
+  //   href: "/buttons",
+  //   icon: <LayoutGrid />,
+  //   // children: [
+  //   //   {
+  //   //     label: "All Users",
+  //   //     id: "All Users",
+  //   //     href: "/users",
+
+  //   //   },
+  //   //   {
+  //   //     label: "Roles & Permissions",
+  //   //     id: "Roles & Permissions",
+
+  //   //     children: [
+  //   //       {
+  //   //         label: "Roles",
+  //   //         id: "Roles",
+  //   //         href: "/users/roles",
+  //   //       },
+  //   //       {
+  //   //         label: "Permissions",
+  //   //         id: "Permissions",
+  //   //         href: "/users/permissions",
+  //   //       },
+  //   //       {
+  //   //         label: "Access Control",
+  //   //         id: "Access Control",
+  //   //         href: "/users/access-control",
+  //   //       },
+  //   //     ],
+  //   //   },
+  //   //   {
+  //   //     label: "User Settings",
+  //   //     id: "User Settings",
+  //   //     href: "/users/settings",
+
+  //   //   },
+  //   // ],
+  // },
+    {
     label: "Buttons",
     id: "Buttons",
     href: "/buttons",
-    // children: [
-    //   {
-    //     label: "All Users",
-    //     id: "All Users",
-    //     href: "/users",
-
-    //   },
-    //   {
-    //     label: "Roles & Permissions",
-    //     id: "Roles & Permissions",
-
-    //     children: [
-    //       {
-    //         label: "Roles",
-    //         id: "Roles",
-    //         href: "/users/roles",
-    //       },
-    //       {
-    //         label: "Permissions",
-    //         id: "Permissions",
-    //         href: "/users/permissions",
-    //       },
-    //       {
-    //         label: "Access Control",
-    //         id: "Access Control",
-    //         href: "/users/access-control",
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     label: "User Settings",
-    //     id: "User Settings",
-    //     href: "/users/settings",
-
-    //   },
-    // ],
+    icon: <LayoutGrid />,
+  },
+      {
+    label: "Alerts",
+    id: "Alerts",
+    href: "/alerts",
+    icon: <LayoutGrid />,
   },
   {
     label: "Reports",
     id: "Reports",
+    icon: <LayoutGrid />, 
 
     children: [
       {
@@ -74,11 +90,12 @@ const menuItems: SidebarMenuItemData[] = [
     label: "Analytics",
     id: "Analytics",
     href: "/analytics",
-
+    icon: <LayoutGrid />,
   },
   {
     label: "Settings",
     id: "Settings",
+    icon: <LayoutGrid />, 
 
     children: [
       {

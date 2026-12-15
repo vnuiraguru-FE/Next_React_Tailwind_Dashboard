@@ -7,7 +7,7 @@ export { ThemeProvider }
 export { ThemeToggle }
   from "./components/ThemeToggle";
 
-export { Button }
+export *
   from "./components/utility";
 
 export * from "./components/header";

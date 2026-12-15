@@ -1,5 +1,5 @@
 import * as react from 'react';
-import { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
+import { ReactNode, ButtonHTMLAttributes, MouseEvent, AnchorHTMLAttributes } from 'react';
 
 interface ThemeProviderProps {
     children: React.ReactNode;
@@ -10,7 +10,7 @@ declare function ThemeToggle(): react.JSX.Element;
 
 type ButtonVariant = "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "dark" | "light" | "link";
 type ButtonSize = "sm" | "md" | "lg";
-type ButtonProps = {
+interface ButtonProps {
     children?: ReactNode;
     variant?: ButtonVariant;
     outline?: boolean;
@@ -21,12 +21,28 @@ type ButtonProps = {
     disabled?: boolean;
     loading?: boolean;
     href?: string;
-    type?: "button" | "submit" | "reset";
-    onClick?: () => void;
+    type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
+    onClick?: (event: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
     className?: string;
-    rest?: React.ButtonHTMLAttributes<HTMLButtonElement> | React.AnchorHTMLAttributes<HTMLAnchorElement>;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className">;
-declare function Button({ children, variant, outline, size, iconLeft, iconRight, fullWidth, disabled, loading, href, type, onClick, className, ...rest }: ButtonProps): react.JSX.Element;
+}
+type ButtonElementProps = ButtonProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ButtonProps>;
+type ButtonLinkProps = ButtonProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof ButtonProps>;
+
+declare function Button(props: ButtonProps): react.JSX.Element;
+
+type AlertVariant = "default" | "success" | "warning" | "error" | "info";
+interface AlertProps {
+    variant?: AlertVariant;
+    title?: string;
+    children?: ReactNode;
+    icon?: ReactNode;
+    showIcon?: boolean;
+    dismissible?: boolean;
+    onClose?: () => void;
+    className?: string;
+}
+
+declare function Alert({ variant, title, children, icon, showIcon, dismissible, onClose, className, }: AlertProps): react.JSX.Element | null;
 
 interface HeaderProps {
     children?: ReactNode;
@@ -141,4 +157,4 @@ declare function useSidebar(initialCollapsed?: boolean): {
     closeMobile: () => void;
 };
 
-export { Button, Header, HeaderAction, HeaderLeft, HeaderRight, HeaderTitle, Sidebar, SidebarContent, type SidebarContentProps, SidebarFooter, type SidebarFooterProps, SidebarHeader, type SidebarHeaderProps, SidebarMenuItem, type SidebarMenuItemData, SidebarMenuTree, type SidebarProps, SidebarToggle, type SidebarToggleProps, ThemeProvider, ThemeToggle, useSidebar };
+export { Alert, type AlertProps, type AlertVariant, Button, type ButtonElementProps, type ButtonLinkProps, type ButtonProps, type ButtonSize, type ButtonVariant, Header, HeaderAction, HeaderLeft, HeaderRight, HeaderTitle, Sidebar, SidebarContent, type SidebarContentProps, SidebarFooter, type SidebarFooterProps, SidebarHeader, type SidebarHeaderProps, SidebarMenuItem, type SidebarMenuItemData, SidebarMenuTree, type SidebarProps, SidebarToggle, type SidebarToggleProps, ThemeProvider, ThemeToggle, useSidebar };

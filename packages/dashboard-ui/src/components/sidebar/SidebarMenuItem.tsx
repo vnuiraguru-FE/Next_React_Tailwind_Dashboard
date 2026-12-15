@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Button from "../utility/button/button";
+import { Button } from "../utility";
 
 interface SidebarMenuItemProps {
   children?: ReactNode;
